@@ -20,6 +20,8 @@
       --muted: #68776f;
     }
     * { box-sizing: border-box; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    img, video, iframe { max-width: 100%; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0; color: var(--ink); background: var(--cream);
@@ -189,7 +191,7 @@
         </div>
       </div>
       <div class="actions">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Desa+Pontak%2C+Kecamatan+Kaidipang%2C+Kabupaten+Bolaang+Mongondow+Utara" target="_blank" rel="noopener">Lihat lokasi</a>
+        <a class="btn" href="https://goo.gl/maps/opik2pXAsdufPRMMA?g_st=ac" target="_blank" rel="noopener">Lihat lokasi</a>
         <button class="btn secondary" id="shareBtn" type="button">Bagikan undangan</button>
         <button class="btn secondary" id="copyBtn" type="button">Salin teks undangan</button>
       </div>
@@ -246,22 +248,52 @@
     bgMusic.volume = 0.55;
     const musicControl = document.getElementById("musicControl");
     const mainContent = document.getElementById("main");
-    function scrollToInvitation() {
-      // Beri browser waktu menyelesaikan transisi sampul sebelum menggulir.
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const top = mainContent.getBoundingClientRect().top + window.pageYOffset;
-        window.scrollTo({ top: Math.max(0, top - 10), behavior: "smooth" });
-      }));
+    let autoScrollFrame = null;
+    let previousFrameTime = 0;
+    let autoScrollActive = false;
+    const autoScrollSpeed = 25; // piksel per detik, perlahan agar nyaman dibaca
+    function stopAutoScroll() {
+      autoScrollActive = false;
+      if (autoScrollFrame !== null) cancelAnimationFrame(autoScrollFrame);
+      autoScrollFrame = null;
+    }
+    function runAutoScroll(timestamp) {
+      if (!autoScrollActive) return;
+      if (!previousFrameTime) previousFrameTime = timestamp;
+      const elapsed = Math.min((timestamp - previousFrameTime) / 1000, 0.05);
+      previousFrameTime = timestamp;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const nextPosition = Math.min(window.scrollY + autoScrollSpeed * elapsed, maxScroll);
+      window.scrollTo(0, nextPosition);
+      if (nextPosition >= maxScroll) {
+        stopAutoScroll();
+        return;
+      }
+      autoScrollFrame = requestAnimationFrame(runAutoScroll);
+    }
+    function startAutoScroll() {
+      stopAutoScroll();
+      previousFrameTime = 0;
+      autoScrollActive = true;
+      autoScrollFrame = requestAnimationFrame(runAutoScroll);
     }
     document.getElementById("openInvite").addEventListener("click", () => {
-      // Panggil play langsung dari klik pengguna agar diizinkan browser HP.
+      // Musik dipanggil langsung dari klik pengguna agar diizinkan browser HP.
       const playAttempt = bgMusic.play();
       openingScreen.classList.add("is-hidden");
-      scrollToInvitation();
+      // Gulir otomatis dimulai dari bagian atas undangan dan berjalan sampai footer.
+      window.scrollTo(0, 0);
+      startAutoScroll();
       if (playAttempt && typeof playAttempt.then === "function") {
         playAttempt.then(() => { musicControl.textContent = "♫"; musicControl.setAttribute("aria-label", "Jeda musik"); })
           .catch(() => { musicControl.textContent = "♪"; document.getElementById("feedback").textContent = "Musik belum dapat diputar. Pastikan file musik.mp3 sudah diunggah bersama index.html."; });
       }
+    });
+    // Bila penerima menyentuh atau menggulir manual, hentikan auto-scroll agar tetap bisa membaca.
+    ["touchstart", "wheel", "pointerdown", "keydown"].forEach(type => {
+      window.addEventListener(type, () => {
+        if (autoScrollActive) stopAutoScroll();
+      }, { passive: true });
     });
     bgMusic.addEventListener("error", () => {
       document.getElementById("feedback").textContent = "File musik tidak ditemukan. Unggah musik.mp3 ke folder yang sama dengan index.html di GitHub.";
