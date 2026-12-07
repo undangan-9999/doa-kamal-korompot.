@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b2d">
+  <meta name="description" content="Undangan Doa Bersama Menjelang Pernikahan Kamal Korompot, 14 Desember 2026 pukul 10.00 WITA.">
+  <title>Undangan Doa Bersama | Kamal Korompot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #073b2d;
+      --green2: #0d5943;
+      --gold: #d7b66b;
+      --gold-light: #f1dfad;
+      --cream: #fbf8ef;
+      --ink: #20372f;
+      --muted: #68776f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: "DM Sans", sans-serif; line-height: 1.65;
+    }
+    .hero {
+      min-height: 100svh; position: relative; overflow: hidden;
+      display: grid; place-items: center; padding: 34px 18px;
+      color: var(--cream); text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 10%, rgba(215,182,107,.18), transparent 40%),
+        linear-gradient(145deg, #062b22 0%, #0b4b39 55%, #062c23 100%);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; width: 310px; height: 310px;
+      border: 1px solid rgba(215,182,107,.26); transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .hero::before { top: -215px; left: -160px; }
+    .hero::after { bottom: -230px; right: -150px; }
+    .ornament {
+      width: 76px; height: 76px; margin: 0 auto 20px; display: grid; place-items: center;
+      border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-light);
+      font-family: "Amiri", serif; font-size: 37px; box-shadow: 0 0 0 7px rgba(215,182,107,.08);
+    }
+    .hero-inner { width: min(100%, 720px); position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold-light); letter-spacing: .24em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1, h2, .name { font-family: "Playfair Display", Georgia, serif; }
+    h1 { margin: 13px 0 8px; font-size: clamp(2.5rem, 9vw, 4.8rem); line-height: 1.08; font-weight: 600; }
+    .subtitle { color: #e8e0c9; font-size: 1rem; letter-spacing: .08em; }
+    .gold-line { width: 84px; height: 1px; margin: 26px auto; background: var(--gold); }
+    .intro { max-width: 540px; margin: 0 auto; color: #e9eee8; font-size: .98rem; }
+    .hero-date { margin-top: 28px; color: var(--gold-light); font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; }
+    .scroll-hint { margin-top: 38px; color: rgba(255,255,255,.7); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+    .scroll-hint span { display: block; font-size: 1.4rem; color: var(--gold); }
+    main { width: min(100% - 32px, 760px); margin: 0 auto; padding: 58px 0 42px; }
+    .section { text-align: center; margin-bottom: 24px; }
+    .section-kicker { color: #9a7838; letter-spacing: .2em; font-size: .7rem; font-weight: 700; text-transform: uppercase; }
+    h2 { color: var(--green); font-size: clamp(1.8rem, 6vw, 2.5rem); margin: 5px 0 12px; }
+    .arabic { font-family: "Amiri", serif; color: #98783e; font-size: 1.7rem; margin: 24px 0 4px; direction: rtl; }
+    .card {
+      background: #fffdf7; border: 1px solid rgba(174,143,76,.35); border-radius: 22px;
+      padding: 28px 22px; box-shadow: 0 16px 45px rgba(23,54,42,.07); margin: 26px 0;
+    }
+    .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .detail { padding: 16px 10px; border-radius: 14px; background: #f4f0e4; }
+    .detail .icon { color: #9b7838; font-size: 1.25rem; }
+    .detail strong { display: block; color: var(--green); font-size: .9rem; margin: 5px 0 2px; }
+    .detail span { color: var(--muted); font-size: .78rem; }
+    .address { color: var(--green); font-weight: 600; margin: 8px 0 0; }
+    .countdown-wrap { margin: 30px 0 8px; }
+    .countdown-label { color: var(--muted); font-size: .82rem; margin-bottom: 12px; }
+    .countdown { display: flex; justify-content: center; gap: 10px; }
+    .timebox { min-width: 66px; padding: 10px 8px; background: var(--green); color: white; border-radius: 12px; }
+    .timebox b { display: block; font-size: 1.35rem; line-height: 1.25; color: var(--gold-light); }
+    .timebox small { font-size: .65rem; color: #e3e9e2; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 12px; }
+    .btn {
+      appearance: none; border: 1px solid var(--gold); border-radius: 999px; padding: 12px 19px;
+      background: var(--green); color: white; text-decoration: none; font: 600 .88rem "DM Sans", sans-serif;
+      cursor: pointer; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--green2); }
+    .btn.secondary { background: transparent; color: var(--green); }
+    .closing { color: var(--muted); font-size: .9rem; }
+    footer { text-align: center; background: #062d23; color: #e9e1ce; padding: 27px 18px; font-size: .82rem; }
+    footer strong { display: block; color: var(--gold-light); font-family: "Playfair Display", serif; font-size: 1.2rem; margin-top: 4px; }
+    .fade { animation: rise .9s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .opening-screen {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      padding: 24px; text-align: center; color: var(--cream);
+      background: radial-gradient(ellipse at 50% 15%, rgba(215,182,107,.2), transparent 42%),
+                  linear-gradient(145deg, #062b22, #0b4b39 55%, #062c23);
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+    .opening-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .opening-card { width: min(100%, 520px); border: 1px solid rgba(215,182,107,.6); border-radius: 24px; padding: 34px 22px; box-shadow: 0 0 0 8px rgba(215,182,107,.06); }
+    .opening-card .small { color: var(--gold-light); letter-spacing: .2em; font-size: .72rem; text-transform: uppercase; }
+    .opening-card h2 { color: var(--gold-light); font-size: clamp(2rem, 8vw, 3.1rem); margin: 14px 0 6px; }
+    .opening-card p { color: #e9eee8; margin: 8px 0 24px; }
+    .open-invite { border: 1px solid var(--gold); border-radius: 999px; padding: 13px 24px; background: var(--gold); color: #17382d; font: 700 .92rem "DM Sans", sans-serif; cursor: pointer; }
+    .music-control { position: fixed; z-index: 10; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gold); background: var(--green); color: var(--gold-light); font-size: 1.1rem; cursor: pointer; box-shadow: 0 5px 18px #0002; }
+    @media (max-width: 540px) {
+      .details { grid-template-columns: 1fr; gap: 9px; }
+      .detail { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 15px; }
+      .detail .icon { width: 28px; }
+      .detail strong { margin: 0; }
+      .detail span { display: block; }
+      .timebox { min-width: 58px; }
+      .card { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="opening-screen" id="openingScreen" aria-label="Sampul undangan">
+    <div class="opening-card">
+      <div class="ornament" aria-hidden="true">﷽</div>
+      <div class="small">Undangan doa bersama</div>
+      <h2>Kamal Korompot</h2>
+      <p>Senin, 14 Desember 2026<br>10.00 WITA · Desa Pontak</p>
+      <button class="open-invite" id="openInvite" type="button">✦ Buka Undangan ✦</button>
+    </div>
+  </section>
+  <audio id="bgMusic" loop preload="none"><source src="musik.mp3" type="audio/mpeg"></audio>
+  <button class="music-control" id="musicControl" type="button" aria-label="Putar musik" title="Putar / jeda musik">♫</button>
+  <header class="hero">
+    <div class="hero-inner fade">
+      <div class="ornament" aria-hidden="true">﷽</div>
+      <div class="eyebrow">Dengan memohon rahmat dan ridha Allah SWT</div>
+      <h1>Undangan<br>Doa Bersama</h1>
+      <div class="subtitle">MENJELANG PERNIKAHAN</div>
+      <div class="gold-line"></div>
+      <p class="intro">Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara(i) untuk hadir dalam doa bersama menjelang pernikahan:</p>
+      <h2 class="name" style="color:#f1dfad; font-size:clamp(2rem,7vw,3.1rem); margin:17px 0 0;">Kamal Korompot</h2>
+      <div class="hero-date">Senin, 14 Desember 2026 · 10.00 WITA</div>
+      <div class="scroll-hint">Gulir ke bawah <span>⌄</span></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="section-kicker">Assalamu'alaikum warahmatullahi wabarakatuh</div>
+      <h2>Dengan segala kerendahan hati</h2>
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara(i) berkenan hadir untuk bersama-sama memanjatkan doa, memohon kelancaran, keselamatan, dan keberkahan bagi calon mempelai.</p>
+      <div class="arabic">بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
+      <p class="closing"><em>Semoga Allah memberkahi, melimpahkan kebaikan, dan mempersatukan dalam kebaikan.</em></p>
+    </section>
+
+    <section class="card">
+      <div class="section-kicker">Waktu & tempat</div>
+      <h2>Pelaksanaan Acara</h2>
+      <div class="details">
+        <div class="detail"><div class="icon">▦</div><div><strong>Hari & Tanggal</strong><span>Senin, 14 Desember 2026</span></div></div>
+        <div class="detail"><div class="icon">◷</div><div><strong>Waktu</strong><span>Pukul 10.00 WITA</span></div></div>
+        <div class="detail"><div class="icon">⌖</div><div><strong>Lokasi</strong><span>Desa Pontak</span></div></div>
+      </div>
+      <p class="address">Kecamatan Kaidipang, Kabupaten Bolaang Mongondow Utara</p>
+      <div class="countdown-wrap">
+        <div class="countdown-label" id="countdownLabel">Menghitung waktu menuju acara</div>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="timebox"><b>--</b><small>Hari</small></div>
+          <div class="timebox"><b>--</b><small>Jam</small></div>
+          <div class="timebox"><b>--</b><small>Menit</small></div>
+          <div class="timebox"><b>--</b><small>Detik</small></div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Desa+Pontak%2C+Kecamatan+Kaidipang%2C+Kabupaten+Bolaang+Mongondow+Utara" target="_blank" rel="noopener">Lihat lokasi</a>
+        <button class="btn secondary" id="shareBtn" type="button">Bagikan undangan</button>
+        <button class="btn secondary" id="copyBtn" type="button">Salin teks undangan</button>
+      </div>
+      <p class="closing" id="feedback" aria-live="polite"></p>
+    </section>
+
+    <section class="section">
+      <h2>Doa dan Kehadiran Anda</h2>
+      <p>Atas kehadiran serta doa restu Bapak/Ibu/Saudara(i), kami sekeluarga mengucapkan terima kasih.</p>
+      <p style="font-weight:700; color:var(--green); margin-top:22px;">Wassalamu'alaikum warahmatullahi wabarakatuh</p>
+    </section>
+  </main>
+
+  <footer>
+    Dengan penuh rasa syukur dan hormat,
+    <strong>Korompot - Umuli</strong>
+  </footer>
+
+  <script>
+    const eventDate = new Date("2026-12-14T10:00:00+08:00");
+    const countdown = document.getElementById("countdown");
+    const countdownLabel = document.getElementById("countdownLabel");
+    function updateCountdown() {
+      const diff = eventDate.getTime() - Date.now();
+      if (diff <= 0) {
+        countdownLabel.textContent = "Hari yang dinantikan telah tiba";
+        countdown.innerHTML = '<div class="timebox" style="padding:14px 22px"><b>Selamat mengikuti doa bersama</b></div>';
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      const values = [days, hours, minutes, seconds];
+      const labels = ["Hari", "Jam", "Menit", "Detik"];
+      countdown.innerHTML = values.map((v, i) => `<div class="timebox"><b>${String(v).padStart(2,"0")}</b><small>${labels[i]}</small></div>`).join("");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const params = new URLSearchParams(location.search);
+    const recipient = params.get("to");
+    const greeting = recipient ? `Yth. ${recipient},\n\n` : "";
+    const inviteText = `${greeting}Assalamu'alaikum warahmatullahi wabarakatuh.\n\nDengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara(i) untuk menghadiri Doa Bersama Menjelang Pernikahan Kamal Korompot.\n\nHari/Tanggal: Senin, 14 Desember 2026\nWaktu: Pukul 10.00 WITA\nTempat: Desa Pontak, Kecamatan Kaidipang, Kabupaten Bolaang Mongondow Utara.\n\nMerupakan suatu kehormatan bagi kami atas kehadiran dan doa restunya.\n\nWassalamu'alaikum warahmatullahi wabarakatuh.\nKeluarga Yang Berbahagia\nKorompot - Umuli`;
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const url = location.href;
+      const text = `${inviteText}\n\nBuka undangan online:\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+    const openingScreen = document.getElementById("openingScreen");
+    const bgMusic = document.getElementById("bgMusic");
+    const musicControl = document.getElementById("musicControl");
+    let musicStarted = false;
+    document.getElementById("openInvite").addEventListener("click", async () => {
+      openingScreen.classList.add("is-hidden");
+      document.getElementById("main").scrollIntoView({ behavior: "smooth", block: "start" });
+      try { await bgMusic.play(); musicStarted = true; musicControl.textContent = "♫"; }
+      catch (e) { musicControl.textContent = "♪"; }
+    });
+    musicControl.addEventListener("click", async () => {
+      if (bgMusic.paused) {
+        try { await bgMusic.play(); musicStarted = true; musicControl.textContent = "♫"; }
+        catch (e) { document.getElementById("feedback").textContent = "Tambahkan file musik.mp3 ke folder website agar musik dapat diputar."; }
+      } else { bgMusic.pause(); musicControl.textContent = "♪"; }
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const feedback = document.getElementById("feedback");
+      try {
+        await navigator.clipboard.writeText(inviteText);
+        feedback.textContent = "Teks undangan berhasil disalin.";
+      } catch (e) {
+        feedback.textContent = "Silakan salin teks undangan melalui tombol Bagikan di WhatsApp.";
+      }
+    });
+  </script>
+</body>
+</html>
